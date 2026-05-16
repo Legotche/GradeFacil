@@ -1,0 +1,85 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Materia {
+  id Int @id @default(autoincrement())
+
+  nome      String
+  codigo    String
+  estrutura String
+
+  equivalentes   Equivalente[] @relation("MateriaEquivalentes")
+  iquivalentesDe Equivalente[] @relation("EquivalentesMateria")
+
+  instancias Instancia[] @relation("MateriaInstancias")
+
+  cursoCodigo String
+  curso       Curso  @relation("CursosMateria", fields: [cursoCodigo], references: [codigo])
+
+  @@unique([nome, estrutura, cursoCodigo])
+}
+
+model Equivalente {
+  materiaBaseId        Int
+  materiaEquivalenteId Int
+
+  materiaBase        Materia @relation("MateriaEquivalentes", fields: [materiaBaseId], references: [id])
+  materiaEquivalente Materia @relation("EquivalentesMateria", fields: [materiaEquivalenteId], references: [id])
+
+  @@id([materiaBaseId, materiaEquivalenteId])
+}
+
+model Curso {
+  nome   String
+  campus String
+  codigo String @id
+
+  materias Materia[] @relation("CursosMateria")
+}
+
+model Instancia {
+  id Int @id @default(autoincrement())
+
+  periodo        String
+  turma          String
+  professor      String
+  salas          String
+  semestre       Int?
+  vagasRestantes Int
+  vagasOfertadas Int
+
+  materiaId Int
+  materia   Materia @relation("MateriaInstancias", fields: [materiaId], references: [id])
+
+  horarios Horario[] @relation("InstanciasHorarios")
+
+  @@unique([periodo, turma, materiaId])
+}
+
+model Horario {
+  id Int @id @default(autoincrement())
+
+  diaDaSemana String
+  inicio      String
+  fim         String
+
+  instancias Instancia[] @relation("InstanciasHorarios")
+
+  // instanciaId Int?
+  // instancia Instancia? @relation("InstanciaHorarios", fields: [instanciaId], references: [id])
+
+  @@unique([diaDaSemana, inicio, fim])
+}
