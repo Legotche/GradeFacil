@@ -1,0 +1,34 @@
+{
+  "private": true,
+  "workspaces": [
+    "server",
+    "client",
+    "shared"
+  ],
+  "scripts": {
+    "build:shared": "npm run build -w ./shared",
+    "dev:shared": "npm run dev -w ./shared",
+    "server": "cross-env NODE_OPTIONS=--no-deprecation npm run start -w ./server",
+    "client": "cross-env NODE_OPTIONS=--no-deprecation npm run dev -w ./client",
+    "dev": "npm run build:shared && concurrently -k -n server,client -c blue,magenta \"npm run server\" \"npm run client\"",
+    "dev:server": "npm run build:shared && concurrently -k -n server -c blue \"npm run server\"",
+    "dev:client": "npm run build:shared && concurrently -k -n client -c magenta \"npm run client\"",
+    "dev:all": "npm run build:shared && concurrently -k -n shared,server,client -c yellow,blue,magenta \"npm run dev:shared\" \"npm run server\" \"npm run client\"",
+    "db:up": "docker compose -f server/compose.yaml up -d",
+    "db:down": "docker compose -f server/compose.yaml down",
+    "db:migrate": "npm run build:shared && npm run migrate -w server && npm run generate -w server",
+    "setup": "npm install && npm run env:init && npm run db:up && npm run db:migrate && npm run typecheck",
+    "env:init": "node scripts/init-env.mjs",
+    "typecheck": "npm run build:shared && npm run typecheck -w server && npm run typecheck -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3"
+  },
+    "allowScripts": {
+      "@prisma/client": true,
+      "@prisma/engines": true,
+      "prisma": true,
+      "esbuild": true
+    }
+}

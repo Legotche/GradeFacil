@@ -1,2 +1,18 @@
-node_modules
+# dependências
+node_modules/
+
+# ambientes e segredos
+.env
 .rest
+
+# artefatos de build
+shared/dist/
+*.tsbuildinfo
+server/generated/
+client/build/
+
+# backups locais
+back/
+
+# infraestrutura local
+db_volume/
