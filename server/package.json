@@ -1,0 +1,37 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "tsx watch --clear-screen=false ./src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "migrate": "prisma migrate deploy",
+    "generate": "prisma generate",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@types/node": "^24.0.13",
+    "@types/node-cron": "^3.0.11",
+    "dotenv": "^17.2.1",
+    "prisma": "^6.13.0",
+    "ts-node": "^10.9.2",
+    "tslib": "^2.8.1",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.1.0",
+    "@fastify/rate-limit": "^10.3.0",
+    "@prisma/client": "^6.13.0",
+    "cheerio": "^1.1.0",
+    "fastify": "^5.4.0",
+    "fastify-type-provider-zod": "^5.0.3",
+    "node-cron": "^4.6.0",
+    "shared": "*",
+    "zod": "^4.0.16"
+  }
+}
